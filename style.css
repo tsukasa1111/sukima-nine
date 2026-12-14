@@ -1,0 +1,77 @@
+:root{font:500 16px/1.65 "Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#183c33;background:#f3efe4;--ink:#1e5041;--serif:"Hiragino Mincho ProN","Yu Mincho",serif}
+*{box-sizing:border-box}
+body,p,h1,legend,fieldset{padding:0;border:0;margin:0}
+body{padding:0 32px 40px;min-height:100svh;background-image:radial-gradient(#bbaf9936 .55px,transparent .7px);background-size:5px 5px}
+a,input,button{color:inherit;font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a,button{cursor:pointer}
+button{font-weight:700;background:none;border:0;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #b65825;outline-offset:5px}
+header,main{margin:auto;width:min(100%,970px)}
+header a{display:inline-block;font-size:13px;font-weight:700;padding:20px 0;text-decoration:none}
+main{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto 1fr;column-gap:clamp(36px,7vw,96px);justify-content:center;align-items:start;margin-top:clamp(16px,calc((100svh - 740px)/3),100px)}
+.intro{grid-column:2;grid-row:1;padding:10px 0 26px}
+h1{font:800 clamp(34px,4vw,48px)/1.35 var(--serif);display:flex;align-items:center;gap:12px;letter-spacing:.02em}
+h1 img{width:clamp(47px,5.2vw,64px);height:auto}
+.intro p{font:600 clamp(15px,1.5vw,18px)/1.7 var(--serif);margin-top:14px;letter-spacing:.04em}
+.collage{grid-column:1;grid-row:1/span 2;text-align:center;align-self:start}
+.card{position:relative;box-shadow:0 14px 24px #75634633,0 1px 2px #75634655;transform:rotate(-1deg)}
+canvas{display:block;width:100%;height:auto}
+#cells{position:absolute;inset:0}
+#cells button{position:absolute;display:block}
+#cells button[aria-pressed=true]{box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #26563a}
+#cells button[aria-pressed=true]::after{content:"✓";position:absolute;right:9%;top:9%;width:27px;height:27px;background:#185040;color:white;border-radius:50%;line-height:27px;font-size:17px;border:1.5px solid white}
+#cells button:focus-visible{outline:4px solid #ffb235;outline-offset:-5px}
+#tip{font-size:14px;margin:27px 0 0;min-height:24px;font-weight:600}
+.under{display:flex;align-items:center;justify-content:center;gap:24px}
+.under button{min-height:43px;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+button:disabled{opacity:.55;cursor:default}
+.actions,#frames{display:flex;gap:10px}
+.actions button,#pick{border-radius:8px;min-height:56px;display:flex;justify-content:center;align-items:center;gap:10px;border:1.5px solid var(--ink);flex:1}
+.actions svg,#pick svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#save{background:var(--ink);color:#fffff6;flex:1.17}
+#pick{width:100%;background:#fffdf7}
+#privacy,#error,#fallback{font-size:13px;margin:11px 0 0;line-height:1.7}
+#error:empty{display:none}
+#error{color:#922b2d}
+label,legend{display:block;font-weight:700;font-size:15px;letter-spacing:.04em;margin-bottom:8px}
+label{margin-top:26px;padding-top:24px;border-top:1px solid #b6b9a8}
+#heading{font-size:17px;width:100%;padding:11px;border:1px solid #919887;border-radius:6px;background:#fffdf7}
+fieldset{margin:23px 0 32px;min-width:0}
+#frames{gap:14px}
+#frames button{border:1px solid #243c3040;min-height:42px;flex:1;border-radius:5px}
+#frames button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:3px}
+#frames button[aria-pressed=true]::after{content:"✓";font-size:19px;font-weight:800}
+#status:not(:empty){position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:90%;padding:12px 18px;background:#193c34;color:#fffdf1;border-radius:8px;font-size:14px;pointer-events:none}
+@media(hover:hover){a:hover{text-decoration:underline}button:not(:disabled):hover{opacity:.8}#cells button:hover{box-shadow:inset 0 0 0 3px white}}
+@media(max-width:850px){main{grid-template-columns:1.1fr 1fr}.actions button{font-size:14px}.under{gap:16px}}
+@media(max-width:740px){
+ body{padding:0 19px 32px}
+ header,main{max-width:420px}
+ main{display:block;margin-top:0}
+ header a{padding:10px 0;font-size:12px}
+ .intro{padding:0 0 18px;text-align:center}
+ h1{justify-content:center;font-size:min(9vw,40px);gap:8px}
+ h1 img{width:44px}
+ .intro p{margin-top:4px;font-size:14px}
+ .card{width:min(100%,46svh);min-width:min(100%,270px);margin:auto}
+ #tip{font-size:12px;margin-top:16px;min-height:18px}
+ .under{gap:17px;margin:0 0 8px}
+ .under button{font-size:12px}
+ .actions button,#pick{min-height:49px}
+ #privacy,#error{font-size:12px}
+ label{margin-top:14px;padding-top:13px}
+ fieldset{margin:13px 0 21px}
+ #frames{gap:12px}
+ .actions button{font-size:14px;gap:6px}
+}
+@media(max-width:350px){.actions button{font-size:12px}}
+
+/* Keep the background full bleed. Only the top controls need the inset. */
+.safe-actions {
+  box-sizing: border-box;
+  flex: none;
+  padding-top: var(--sukima-top, env(safe-area-inset-top, 0px));
+  padding-left: var(--sukima-left, env(safe-area-inset-left, 0px));
+  padding-right: var(--sukima-right, env(safe-area-inset-right, 0px));
+}
